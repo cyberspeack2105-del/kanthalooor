@@ -1,0 +1,2 @@
+export function validateFarmProfile(input: unknown, categories: Set<string>): { error: string } | { value: { ownerName: string; phone: string; farmName: string; category: string; description: string; address: string; mapUrl: string; crops: string[]; experiences: string[] } }
+export function validateFarmProduct(input: unknown): { error: string } | { value: { name: string; description: string; category: string; price: number; stock: number; unit: string } }

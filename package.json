@@ -1,0 +1,53 @@
+{
+  "name": "rootq-farmvisit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:web": "next dev",
+    "dev:api": "node server/index.mjs",
+    "build": "next build",
+    "start:api": "node server/index.mjs",
+    "start:web": "next start",
+    "preview": "next start",
+    "seed:demo": "node scripts/seed-demo.mjs",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "test:e2e:booking": "node --experimental-strip-types tests/booking-flow.e2e.mjs",
+    "lint": "oxlint app components lib server"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^7.0.6",
+    "clsx": "^2.1.1",
+    "date-fns": "^3.6.0",
+    "dotenv": "^16.4.7",
+    "framer-motion": "^12.43.0",
+    "html5-qrcode": "^2.3.8",
+    "lucide-react": "^0.475.0",
+    "mongoose": "^8.9.5",
+    "next": "^16.4.6",
+    "pdfkit": "^0.20.2",
+    "qrcode": "^1.5.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-hook-form": "^7.92.0",
+    "sharp": "^0.35.5",
+    "tailwind-merge": "^2.6.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "@types/pdfkit": "^0.17.7",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^19.0.8",
+    "@types/react-dom": "^19.0.3",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.2",
+    "oxlint": "^0.15.14",
+    "postcss": "^8.5.2",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0"
+  }
+}
