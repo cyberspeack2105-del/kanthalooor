@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kanthalloor Berries | Discover the Sweetness of Kanthalloor</title>
+<meta name="description" content="Fresh strawberries, farm products and farm visits in Kanthalloor, Kerala.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500&display=swap">
+<style>
+:root{--sage:#FFFFFF;--coral:#E3202F;--forest:#7A0F1B;--ink:#2B1A1C;--soft:#FFE9EA;--w:#fff}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:400 17px/1.6 'DM Sans',sans-serif;color:var(--ink);background:var(--sage);overflow-x:hidden}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;color:var(--forest);line-height:1.02;letter-spacing:-.02em}
+h1{font-size:clamp(2.6rem,6.4vw,5.6rem);font-weight:800}h2{font-size:clamp(2rem,4.6vw,3.7rem);font-weight:700}
+a{color:inherit;text-decoration:none}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;transform:translate(var(--px,0px),var(--py,0px)) scale(1.05)}
+#c2{position:absolute;width:60vmax;height:60vmax;max-width:800px;max-height:800px;background:var(--soft);left:0;top:0;border-radius:50%;animation:mo 14s ease-in-out infinite reverse;will-change:transform}
+@keyframes mo{0%,100%{border-radius:50%}33%{border-radius:58% 42% 52% 48%/48% 56% 44% 52%}66%{border-radius:44% 56% 46% 54%/54% 44% 56% 46%}}
+@keyframes sp{to{transform:rotate(360deg)}}
+#pc{position:fixed;inset:0;z-index:1;pointer-events:none}
+.bw{position:absolute;left:-2vw;bottom:1vh;font:800 clamp(7rem,26vw,24rem)/.8 'Bricolage Grotesque';color:var(--soft);z-index:-1;user-select:none;pointer-events:none}
+.badge{position:absolute;width:150px;left:43%;bottom:11%;z-index:3;animation:sp 18s linear infinite}
+#circle{animation:mo 18s ease-in-out infinite;position:absolute;width:92vmax;height:92vmax;max-width:1300px;max-height:1300px;border-radius:50%;background:var(--coral);left:0;top:0;will-change:transform}
+.fl{position:absolute;width:var(--s);animation:fl var(--d) ease-in-out infinite alternate;filter:drop-shadow(0 14px 14px rgba(122,15,27,.28))}
+@keyframes fl{to{transform:translateY(-26px) rotate(var(--r))}}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:18px 5vw;transition:.4s}
+nav.s{background:rgba(255,255,255,.92);backdrop-filter:blur(8px);padding:10px 5vw}
+.logo{display:flex;gap:10px;align-items:center;font:800 1rem 'Bricolage Grotesque';color:var(--forest);letter-spacing:.04em}
+.logo svg{width:30px}.links{display:flex;gap:30px;font-weight:500;font-size:.95rem}
+.links a{position:relative;color:var(--forest)}.links a:after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--coral);transition:.3s}.links a:hover:after{width:100%}
+.btn{display:inline-block;padding:14px 28px;border-radius:99px;font-weight:500;border:2px solid var(--forest);color:var(--forest);transition:.3s;cursor:pointer;background:none;font-family:inherit;font-size:1rem}
+.btn.p{background:var(--coral);border-color:var(--coral);color:#fff}.btn.p:hover{background:var(--forest);border-color:var(--forest)}.btn:hover{background:var(--coral);border-color:var(--coral);color:#fff;transform:translateY(-3px)}
+#ham{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}#ham i{display:block;height:2px;background:var(--forest);margin:7px 8px}
+section{position:relative;z-index:2;min-height:100vh;padding:130px 6vw 90px;display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+section p{max-width:46ch;margin-top:20px}.row{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.ph{position:relative;aspect-ratio:1;background:radial-gradient(circle at 30% 30%,#ff8a8e,var(--coral) 55%,#c93c44);overflow:hidden;display:grid;place-items:center;color:#fff;text-align:center;font-size:.85rem;box-shadow:0 30px 60px -20px rgba(122,15,27,.45)}
+.ph svg{width:62%;filter:drop-shadow(0 18px 18px rgba(0,0,0,.25))}.ph small{position:absolute;bottom:14px;left:0;right:0;opacity:.85}
+.m1{border-radius:50% 0 0 50%/50% 0 0 50%;margin-right:-6vw}.m2{border-radius:0 50% 50% 50%}.m3{border-radius:50% 50% 0 50%}
+.mq{position:relative;z-index:2;overflow:hidden;white-space:nowrap;font:800 clamp(4rem,12vw,10rem)/1.1 'Bricolage Grotesque';color:transparent;-webkit-text-stroke:2px var(--coral);padding:10px 0}.gal button.has{background-size:cover;background-position:center;font-weight:700;text-shadow:0 2px 10px rgba(0,0,0,.65);display:flex;align-items:flex-end;padding:16px}#lt img{max-width:90vw;max-height:68vh;border-radius:28px;display:block;margin:0 auto 14px}.ph.has{background-size:cover;background-position:center}.ph.has svg,.ph.has small{display:none}
+.rev{opacity:0;transform:translateY(40px)}
+#about .ph{aspect-ratio:4/5}.stk{position:relative;margin-bottom:6vw}#about .stk .sm{position:absolute;width:42%;right:-7%;bottom:-9%;aspect-ratio:1;border-radius:50%;border:8px solid #fff}.card:nth-child(3n+2){margin-top:56px}
+.facts{display:grid;gap:14px;margin-top:26px}.facts div{border-left:4px solid var(--coral);padding-left:14px}.facts b{color:var(--forest)}
+#farm{display:block;padding:0;overflow:hidden}.track{display:flex;gap:4vw;padding:0 6vw;height:100vh;align-items:center;width:max-content}.pn{width:min(64vw,640px);flex:none}.pn.in{width:min(38vw,460px)}.pn .ph{aspect-ratio:4/3}.num{font:800 4.5rem/1 'Bricolage Grotesque';color:transparent;-webkit-text-stroke:2px var(--coral);display:block;margin-bottom:8px}.pbar{position:absolute;left:6vw;right:6vw;bottom:5vh;height:4px;background:var(--soft);border-radius:4px}.pf{display:block;height:100%;background:var(--coral);border-radius:4px;transform:scaleX(0);transform-origin:left}
+.pn h3{font-size:1.7rem;margin-top:18px}.pn p{margin-top:6px}
+.pts{list-style:none;padding:0;margin-top:22px;display:grid;gap:10px;font-weight:500}.pts li:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--coral);margin-right:12px}
+#products,#gallery{display:block}.head{max-width:620px;margin-bottom:46px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.card{background:var(--w);border-radius:32px 32px 32px 90px;padding:16px 16px 26px;transition:.4s;box-shadow:0 20px 40px -22px rgba(122,15,27,.5)}
+.card:hover{transform:translateY(-10px)}.card .ph{aspect-ratio:4/3;border-radius:22px 22px 22px 70px;box-shadow:none;transition:.5s}.card .ph svg{transition:.5s}.card:hover .ph svg{transform:scale(1.12) rotate(-5deg)}
+.card h3{font-size:1.4rem;margin:18px 6px 4px}.card p{margin:0 6px 16px;font-size:.95rem}.card .row{margin:0 6px}.card .btn{padding:9px 18px;font-size:.9rem}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:16px}
+.gal button{border:0;cursor:pointer;color:#fff;font:500 .9rem 'DM Sans';border-radius:30px;background:var(--coral);position:relative;overflow:hidden;transition:.5s}
+.gal button:nth-child(1){grid-row:span 2;grid-column:span 2;border-radius:120px 30px 30px 30px}.gal button:nth-child(4){grid-row:span 2;border-radius:30px 30px 120px 30px}.gal button:nth-child(5){grid-column:span 2;border-radius:30px 120px 30px 30px}
+.gal button:nth-child(even){background:var(--forest)}.gal button:hover{transform:scale(1.03);filter:brightness(1.08)}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(122,15,27,.88);display:none;place-items:center;color:#fff;font:700 2rem 'Bricolage Grotesque';padding:20px;text-align:center}#lb.o{display:grid}#lb span{display:block;font:400 1rem 'DM Sans';margin-top:10px}
+#contact{grid-template-columns:.9fr 1.1fr}.info{margin-top:24px;display:grid;gap:8px}
+form{background:var(--w);border-radius:40px 40px 100px 40px;padding:36px;display:grid;gap:14px;box-shadow:0 30px 60px -25px rgba(122,15,27,.5)}
+input,textarea{width:100%;padding:13px 16px;border-radius:14px;border:1.5px solid #f1d2d5;font:inherit;color:var(--ink);background:#fff}
+input:focus,textarea:focus{outline:2px solid var(--coral);border-color:transparent}#msg{font-size:.9rem;color:var(--forest)}
+footer{position:relative;z-index:2;background:var(--forest);color:var(--soft);padding:90px 6vw 30px;border-radius:50% 50% 0 0/90px 90px 0 0}
+footer .c{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}footer h3{color:#fff;font-size:1.1rem;margin-bottom:12px}footer a{display:block;opacity:.85;padding:3px 0}footer a:hover{color:var(--coral);opacity:1}
+footer .logo{color:#fff}.cp{border-top:1px solid rgba(255,255,255,.15);margin-top:40px;padding-top:18px;font-size:.85rem}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+@media(max-width:900px){.pbar{display:none}#farm{display:block;padding-top:110px}.track{flex-direction:column;width:auto;height:auto;padding:0 6vw 80px;gap:40px}.pn,.pn.in{width:100%}.card:nth-child(3n+2){margin-top:0}.badge{display:none}section,#farm,#contact{grid-template-columns:1fr;padding-top:110px;min-height:auto}.m1{margin:0;border-radius:50% 50% 0 0/40% 40% 0 0}.grid{grid-template-columns:1fr 1fr}.gal{grid-template-columns:1fr 1fr}.gal button:nth-child(1),.gal button:nth-child(5){grid-column:span 2}
+.links{position:fixed;inset:64px 0 auto;flex-direction:column;background:var(--sage);padding:24px 6vw;display:none;gap:18px}.links.o{display:flex}#ham{display:block}nav .btn{display:none}footer .c{grid-template-columns:1fr}.fl.x{display:none}.btn{width:100%;text-align:center}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}form{padding:24px}}
+@media(prefers-reduced-motion:reduce){.fl,#circle,#c2,.badge{animation:none}.track{flex-direction:column;width:auto;height:auto;padding:0 6vw 80px}.pn,.pn.in{width:100%}#farm{padding-top:110px}.rev{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+#farm{display:block;position:relative;height:100vh;min-height:100vh;padding:0;overflow:hidden;color:#fff;background:#2a0509}
+.seb{position:absolute;z-index:6;left:6vw;top:92px;font:500 .8rem 'DM Sans';letter-spacing:.3em;text-transform:uppercase;color:#fff;opacity:.85}
+.stg{position:absolute;inset:0;display:flex;align-items:center;padding:0 6vw}
+.bk{position:absolute;inset:-4%;background:linear-gradient(135deg,#2a0509,#7A0F1B);background-size:cover;background-position:center;filter:blur(26px) brightness(.5) saturate(1.2);will-change:transform}
+.stg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(25,0,4,.75),rgba(25,0,4,.1) 65%),radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.5));pointer-events:none}
+.stx{position:relative;z-index:3;max-width:520px}.stn{font:800 clamp(4rem,10vw,9rem)/.9 'Bricolage Grotesque';color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.7)}
+.stx h3{color:#fff;font-size:clamp(2.2rem,5vw,4.4rem);margin-top:10px}.stx p{color:#fff;opacity:.92}
+.fr{position:absolute;z-index:2;right:6vw;top:50%;margin-top:calc(min(46vw,640px)*-.375);width:min(46vw,640px);aspect-ratio:4/3;border-radius:200px 40px 200px 40px;overflow:hidden;box-shadow:0 40px 90px -20px rgba(0,0,0,.65);border:3px solid rgba(255,255,255,.85)}
+.pic{position:absolute;inset:0;background:linear-gradient(135deg,#7A0F1B,#E3202F);display:grid;place-items:center;will-change:transform}.pic.has,.bk.has{background-size:cover;background-position:center}
+.pic .art{width:30%;opacity:.55}.pic .lbl{position:absolute;bottom:14px;font-size:.8rem;opacity:.7}.pic.has .art,.pic.has .lbl{display:none}
+.btn.lt{border-color:#fff;color:#fff}.btn.lt:hover{background:#fff;color:var(--coral);border-color:#fff}
+.sdt{position:absolute;z-index:6;right:2.2vw;top:50%;transform:translateY(-50%);display:grid;gap:12px}.sdt i{width:10px;height:10px;border-radius:50%;border:2px solid #fff;opacity:.6;transition:.3s}.sdt i.on{background:var(--coral);border-color:var(--coral);opacity:1;transform:scale(1.5)}
+.spb{position:absolute;z-index:6;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.2)}.spb b{display:block;height:100%;background:var(--coral);transform:scaleX(0);transform-origin:left}
+@media(max-width:900px){#farm{padding:0}.seb{top:78px}.stg{align-items:flex-end;padding:0 6vw 11vh}.stg:after{background:linear-gradient(0deg,rgba(25,0,4,.92),rgba(25,0,4,.1) 70%)}.fr{right:6vw;left:6vw;width:auto;margin:0;top:13vh;aspect-ratio:auto;height:38vh;border-radius:90px 24px 90px 24px}.stn{font-size:3.2rem}.stx h3{font-size:2rem}.sdt{right:1.5vw}}
+@media(prefers-reduced-motion:reduce){#farm{height:auto}.stg{position:relative;height:100vh}.spb,.sdt{display:none}}
+#home,#about{grid-template-columns:1fr}#home>div:not(.bw){max-width:min(720px,100%)}#about .rv{max-width:720px}.card{padding:26px 22px}.card h3{margin-top:0}
+/* ===== added animations (same theme) ===== */
+#sp{position:fixed;top:0;left:0;right:0;height:4px;z-index:40;background:linear-gradient(90deg,var(--forest),var(--coral));transform:scaleX(0);transform-origin:left}
+.wv{position:absolute;left:0;bottom:-4px;width:200%;height:22vh;fill:var(--coral);opacity:.09;animation:wv 18s linear infinite}
+.wv.b{height:16vh;fill:var(--forest);opacity:.07;animation-duration:27s;animation-direction:reverse}
+@keyframes wv{to{transform:translateX(-50%)}}
+.bub{position:absolute;bottom:-80px;border-radius:50%;border:2px solid var(--coral);opacity:0;animation:bub linear infinite}
+@keyframes bub{10%{opacity:.35}80%{opacity:.18}to{transform:translate(40px,-115vh) scale(1.5);opacity:0}}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}.w>span{display:inline-block}
+.card{position:relative;overflow:hidden;transition:box-shadow .4s}
+.card:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(227,32,47,.13),transparent 70%);opacity:0;transition:opacity .3s}
+.card:hover{box-shadow:0 34px 55px -22px rgba(122,15,27,.6)}.card:hover:after{opacity:1}
+.btn.p{position:relative;overflow:hidden}
+.btn.p:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:sh 3.6s ease-in-out infinite}
+@keyframes sh{55%,100%{left:130%}}
+.facts div{transition:transform .3s}.facts div:hover{transform:translateX(8px)}
+.pic .art{animation:bob 5s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-18px) rotate(8deg)}}
+@media(prefers-reduced-motion:reduce){.wv,.bub,.btn.p:after,.pic .art{animation:none}.bub{display:none}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="sb" viewBox="0 0 100 120"><radialGradient id="rg" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#ff7a80"/><stop offset=".45" stop-color="#E3202F"/><stop offset="1" stop-color="#9c1220"/></radialGradient><path d="M50 112C22 98 6 66 12 40c4-16 20-22 38-18 18-4 34 2 38 18 6 26-10 58-38 72z" fill="url(#rg)"/><ellipse cx="34" cy="38" rx="10" ry="5" fill="#fff" opacity=".35" transform="rotate(-25 34 38)"/><path d="M50 112C30 100 16 76 14 52c8 26 24 44 36 60z" fill="#c92f3a" opacity=".5"/><g fill="#f6d56f"><ellipse cx="34" cy="48" rx="2.2" ry="3.4"/><ellipse cx="50" cy="44" rx="2.2" ry="3.4"/><ellipse cx="66" cy="48" rx="2.2" ry="3.4"/><ellipse cx="26" cy="64" rx="2.2" ry="3.4"/><ellipse cx="42" cy="62" rx="2.2" ry="3.4"/><ellipse cx="58" cy="62" rx="2.2" ry="3.4"/><ellipse cx="74" cy="64" rx="2.2" ry="3.4"/><ellipse cx="34" cy="80" rx="2.2" ry="3.4"/><ellipse cx="50" cy="78" rx="2.2" ry="3.4"/><ellipse cx="66" cy="80" rx="2.2" ry="3.4"/><ellipse cx="42" cy="95" rx="2.2" ry="3.4"/><ellipse cx="58" cy="95" rx="2.2" ry="3.4"/></g><path d="M50 26L34 10 46 20 50 4 54 20 66 10z M50 26L24 20 40 30z M50 26L76 20 60 30z" fill="#4C7A3A"/></symbol>
+<symbol id="lf" viewBox="0 0 100 100"><path d="M8 92C8 40 40 8 92 8 92 60 60 92 8 92z" fill="#4C7A3A"/><path d="M8 92L70 30" stroke="#6F9A55" stroke-width="3" fill="none"/></symbol></defs></svg>
+
+<div id="bg"><div id="c2"></div><div id="circle"></div><svg class="wv" viewBox="0 0 2400 160" preserveAspectRatio="none"><path d="M0 60Q150 0 300 60T600 60T900 60T1200 60T1500 60T1800 60T2100 60T2400 60V160H0Z"/></svg><svg class="wv b" viewBox="0 0 2400 160" preserveAspectRatio="none"><path d="M0 60Q150 0 300 60T600 60T900 60T1200 60T1500 60T1800 60T2100 60T2400 60V160H0Z"/></svg>
+<svg class="fl" style="--s:90px;--d:6s;--r:12deg;left:46%;top:14%" data-sp="-120"><use href="#sb"/></svg>
+<svg class="fl x" style="--s:60px;--d:8s;--r:-18deg;left:6%;top:62%" data-sp="-260"><use href="#sb"/></svg>
+<svg class="fl" style="--s:70px;--d:7s;--r:25deg;left:90%;top:70%" data-sp="-180"><use href="#lf"/></svg>
+<svg class="fl x" style="--s:50px;--d:9s;--r:-30deg;left:30%;top:80%" data-sp="-320"><use href="#lf"/></svg>
+<svg class="fl x" style="--s:44px;--d:5s;--r:15deg;left:70%;top:6%" data-sp="-90"><use href="#sb"/></svg></div>
+<div id="sp" aria-hidden="true"></div>
+<canvas id="pc" aria-hidden="true"></canvas>
+
+<nav id="nav"><a href="#home" class="logo"><svg viewBox="0 0 100 120"><use href="#sb"/></svg>KANTHALLOOR BERRIES</a>
+<div class="links" id="lk"><a href="#home">Home</a><a href="#about">About</a><a href="#farm">Our Farm</a><a href="#products">Products</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div>
+<a href="#contact" class="btn p">Book a Visit</a><button id="ham" aria-label="Menu"><i></i><i></i></button></nav>
+
+<main>
+<section id="home" data-c="62,-8,1"><div class="bw" aria-hidden="true">BERRIES</div><svg class="badge" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="cp" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs><text font-size="17" font-weight="700" fill="#7A0F1B"><textPath href="#cp" textLength="485" lengthAdjust="spacing">FRESH • KANTHALLOOR • BERRIES • </textPath></text><circle cx="100" cy="100" r="46" fill="#E3202F"/><use href="#sb" x="76" y="72" width="48" height="56"/></svg><div><h1>Discover the Sweetness of Kanthalloor</h1><p><b>Fresh Strawberries. Beautiful Nature. Unforgettable Experiences.</b></p><p>Welcome to KANTHALLOOR BERRIES, where you can discover fresh farm products, experience strawberry farming and explore the natural beauty of Kanthalloor.</p><div class="row"><a class="btn p" href="#farm">Explore Our Farm</a><a class="btn" href="#contact">Book a Visit</a></div></div>
+</section>
+
+<div class="mq" aria-hidden="true"><span id="mq">KANTHALLOOR BERRIES &nbsp;•&nbsp; FRESH FROM THE HILLS &nbsp;•&nbsp; KANTHALLOOR BERRIES &nbsp;•&nbsp; FRESH FROM THE HILLS</span></div>
+<section id="about" data-c="-45,40,.8"><div class="rv"><h2>Where Freshness Meets Nature</h2><p><b>Growing Freshness, Creating Experiences.</b></p><p>Located in the beautiful region of Kanthalloor, KANTHALLOOR BERRIES brings together agriculture, fresh farm products and memorable farm experiences. Discover our story and explore the beauty of farming.</p>
+<div class="facts"><div><b>Our Story</b><br>Add your own story here.</div><div><b>Our Mission</b><br>Add your mission here.</div><div><b>Our Vision</b><br>Add your vision here.</div></div><div class="row"><a class="btn p" href="#farm">Discover Our Story</a></div></div></section>
+
+<section id="farm" data-c="70,30,.75"><h2 class="seb">From Our Farm to You</h2><div class="sdt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="spb"><b></b></div>
+<div class="stg"><div class="bk"></div><div class="fr"><div class="pic"><svg class="art" viewBox="0 0 100 120"><use href="#sb"/></svg><span class="lbl">Add your photo</span></div></div><div class="stx"><div class="stn">01</div><h3>Grown in Kanthalloor</h3><p>Where every berry begins.</p></div></div>
+<div class="stg"><div class="bk"></div><div class="fr"><div class="pic"><svg class="art" viewBox="0 0 100 120"><use href="#sb"/></svg><span class="lbl">Add your photo</span></div></div><div class="stx"><div class="stn">02</div><h3>In the Field</h3><p>Row by row, the plants fill with green.</p></div></div>
+<div class="stg"><div class="bk"></div><div class="fr"><div class="pic"><svg class="art" viewBox="0 0 100 120"><use href="#sb"/></svg><span class="lbl">Add your photo</span></div></div><div class="stx"><div class="stn">03</div><h3>Carefully Harvested</h3><p>From plant to basket.</p></div></div>
+<div class="stg"><div class="bk"></div><div class="fr"><div class="pic"><svg class="art" viewBox="0 0 100 120"><use href="#sb"/></svg><span class="lbl">Add your photo</span></div></div><div class="stx"><div class="stn">04</div><h3>Quality Checked</h3><p>Chosen with care.</p></div></div>
+<div class="stg"><div class="bk"></div><div class="fr"><div class="pic"><svg class="art" viewBox="0 0 100 120"><use href="#sb"/></svg><span class="lbl">Add your photo</span></div></div><div class="stx"><div class="stn">05</div><h3>Packed with Care</h3><p>Ready for the journey.</p></div></div>
+<div class="stg"><div class="bk"></div><div class="fr"><div class="pic"><svg class="art" viewBox="0 0 100 120"><use href="#sb"/></svg><span class="lbl">Add your photo</span></div></div><div class="stx"><div class="stn">06</div><h3>Delivered to You</h3><p>Fresh to your door. Experience the taste of Kanthalloor.</p><div class="row"><a class="btn p" id="ord" href="#contact">Order Fresh Strawberries</a><a class="btn lt" href="#products">See Products</a></div></div></div>
+</section>
+
+<section id="products" data-c="20,60,1.1"><div class="head"><h2>Fresh Picks From Our Farm</h2><p>Discover the taste of Kanthalloor through our fresh farm products and local agricultural products.</p></div>
+<div class="grid" id="pg"></div><div class="row"><a class="btn p" href="#contact">Explore All Products</a></div></section>
+
+<section id="gallery" data-c="-40,-5,.9"><div class="head"><h2>Life at KANTHALLOOR BERRIES</h2><p>Explore beautiful moments from our farm, fresh harvests and the natural surroundings of Kanthalloor.</p></div>
+<div class="gal" id="gl"></div></section>
+
+<section id="contact" data-c="60,20,.85"><div><h2>Let's Connect</h2><p>Have questions about our products or want to plan a farm visit? Contact us. We would love to hear from you.</p>
+<div class="info"><div><b>KANTHALLOOR BERRIES</b></div><div>Phone: [add phone]</div><div>Email: [add email]</div><div>WhatsApp: [add number]</div><div>Location: Kanthalloor, Kerala, India</div><div><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Kanthalloor+Kerala" target="_blank" rel="noopener">Open in Google Maps</a></div></div></div>
+<form id="f"><input name="n" placeholder="Full name" required><input name="e" type="email" placeholder="Email address" required><input name="p" placeholder="Phone number"><input name="s" placeholder="Subject"><textarea name="m" rows="4" placeholder="Message" required></textarea><button class="btn p" type="submit">Send Message</button><div id="msg" role="status"></div></form></section>
+</main>
+
+<footer><div class="c"><div><a href="#home" class="logo"><svg viewBox="0 0 100 120" width="30"><use href="#sb"/></svg>KANTHALLOOR BERRIES</a><p style="margin-top:14px;max-width:34ch">Fresh strawberries, farm products and farm experiences from Kanthalloor, Kerala.</p></div>
+<div><h3>Explore</h3><a href="#about">About</a><a href="#farm">Our Farm</a><a href="#products">Products</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div>
+<div><h3>Follow</h3><a href="#" id="ig">Instagram</a><a href="#" id="wa">WhatsApp</a><a href="#">Privacy Policy</a><a href="#">Terms and Conditions</a></div></div>
+<div class="cp">© 2026 KANTHALLOOR BERRIES. All Rights Reserved.</div></footer>
+<div id="lb" role="dialog"><div id="lt"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+const CONFIG={whatsapp:"",instagram:"",email:""}; // fill these in: use your own photo paths/URLs
+
+const $=s=>document.querySelector(s);
+const P=[["Fresh Strawberries","Picked fresh from the hills of Kanthalloor."],["Strawberry Products","Made from our own strawberries."],["Honey","Local honey from the region."],["Passion Fruit","Fresh passion fruit from the area."],["Marayoor Jaggery","Traditional jaggery from Marayoor."],["Idukki Spices","Spices from the Idukki hills."]];
+$("#pg").innerHTML=P.map(p=>`<div class="card rev"><h3>${p[0]}</h3><p>${p[1]}</p><div class="row"><a class="btn" href="#contact">Explore Product</a><a class="btn p" href="#contact">Buy Now</a></div></div>`).join("");
+const G=["Strawberry Farm","Fresh Harvest","Farm Activities","Our Products","Farm Visitors","Kanthalloor Nature"];
+$("#gl").innerHTML=G.map(g=>`<button data-t="${g}">${g}</button>`).join("");
+$("#gl").onclick=e=>{const b=e.target.closest("button");if(b){$("#lt").innerHTML=b.dataset.t+"<span>Click anywhere to close.</span>";$("#lb").classList.add("o")}};
+$("#lb").onclick=()=>$("#lb").classList.remove("o");
+document.onkeydown=e=>e.key==="Escape"&&$("#lb").classList.remove("o");
+const wa=CONFIG.whatsapp.replace(/\D/g,"");$("#wa").href=wa?`https://wa.me/${wa}`:"#contact";$("#ig").href=CONFIG.instagram||"#contact";$("#ord").href=wa?`https://wa.me/${wa}?text=${encodeURIComponent("Hi! I'd like to order fresh strawberries.")}`:"#contact";
+$("#f").onsubmit=e=>{e.preventDefault();const d=new FormData(e.target),t=`Name: ${d.get("n")}\nEmail: ${d.get("e")}\nPhone: ${d.get("p")}\n\n${d.get("m")}`;
+ if(wa){open(`https://wa.me/${wa}?text=${encodeURIComponent(t)}`,"_blank")}else if(CONFIG.email){location.href=`mailto:${CONFIG.email}?subject=${encodeURIComponent(d.get("s")||"Enquiry")}&body=${encodeURIComponent(t)}`}
+ else $("#msg").textContent="Form is ready. Add a WhatsApp number or email in CONFIG to send messages.";};
+$("#ham").onclick=()=>$("#lk").classList.toggle("o");$("#lk").onclick=()=>$("#lk").classList.remove("o");
+addEventListener("scroll",()=>$("#nav").classList.toggle("s",scrollY>40),{passive:true});
+gsap.registerPlugin(ScrollTrigger);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,mob=innerWidth<900;
+const circle=$("#circle");
+function pos(c){const [x,y,s]=c.split(",").map(Number);return{xPercent:mob?0:x-50,x:mob?-innerWidth*.3:0,yPercent:y-50,scale:mob?s*.7:s}}
+gsap.set(circle,{...pos("62,-8,1"),left:0,top:0,x:0,y:0});
+// one signature moment: the coral circle glides to a new curve as each section arrives
+document.querySelectorAll("section").forEach(s=>{const go=()=>{const q=s.dataset.c.split(",").map(Number);gsap.to("#c2",{left:(mob?30:(q[0]>50?q[0]-48:q[0]+48))+"%",top:(q[1]>40?q[1]-38:q[1]+42)+"%",xPercent:-50,yPercent:-50,scale:q[2]*(mob?.6:.8),duration:reduce?0:2.2,ease:"power3.inOut",overwrite:true});gsap.to(circle,{left:(mob?50:+s.dataset.c.split(",")[0])+"%",top:+s.dataset.c.split(",")[1]+"%",xPercent:-50,yPercent:-50,scale:+s.dataset.c.split(",")[2]*(mob?.7:1),duration:reduce?0:1.4,ease:"power3.inOut",overwrite:true})};
+ ScrollTrigger.create({trigger:s,start:"top 55%",end:"bottom 55%",onEnter:go,onEnterBack:go})});
+gsap.set(circle,{left:"62%",top:"-8%",xPercent:-50,yPercent:-50});gsap.set("#c2",{left:"14%",top:"72%",xPercent:-50,yPercent:-50,scale:.8});
+if(!reduce){
+ gsap.to('.bw',{x:'-12vw',ease:'none',scrollTrigger:{trigger:'#home',start:'top top',end:'bottom top',scrub:1}});
+ gsap.fromTo('#mq',{x:'10%'},{x:'-40%',ease:'none',scrollTrigger:{trigger:'.mq',start:'top bottom',end:'bottom top',scrub:1}});
+ document.querySelectorAll(".fl").forEach(f=>gsap.to(f,{y:+f.dataset.sp,ease:"none",scrollTrigger:{trigger:document.body,start:"top top",end:"bottom bottom",scrub:1}}));
+ gsap.from("#home h1,#home p,#home .row",{y:50,opacity:0,stagger:.12,duration:1,ease:"power3.out"});
+ document.querySelectorAll(".rev,.rv").forEach((el,i)=>gsap.fromTo(el,{opacity:0,y:40},{opacity:1,y:0,duration:.9,delay:(i%3)*.08,ease:"power2.out",scrollTrigger:{trigger:el,start:"top 88%"}}));
+ document.querySelectorAll("section:not(#home):not(#farm) .ph").forEach(p=>gsap.from(p,{scale:.85,clipPath:"circle(30% at 50% 50%)",duration:1.2,ease:"power3.out",scrollTrigger:{trigger:p,start:"top 85%"}}));
+}else document.querySelectorAll(".rev,.rv").forEach(e=>e.style.opacity=1);
+
+
+if(!reduce){const S=gsap.utils.toArray(".stg"),D=document.querySelectorAll(".sdt i");gsap.set(S,{autoAlpha:0});gsap.set(S[0],{autoAlpha:1});
+ const tl=gsap.timeline({defaults:{ease:"none"},scrollTrigger:{trigger:"#farm",start:"top top",end:"+=500%",pin:true,scrub:1,onUpdate:v=>{const k=Math.min(5,Math.floor(v.progress*6));D.forEach((d,j)=>d.classList.toggle("on",j===k))}}});
+ S.forEach((st,i)=>{const t=i*2;if(i){tl.to(S[i-1],{autoAlpha:0,duration:.6},t).to(st,{autoAlpha:1,duration:.6},t)}
+  tl.fromTo(st.querySelector(".stx").children,{y:60,opacity:0},{y:0,opacity:1,stagger:.12,duration:.5},t+.15);
+  tl.fromTo(st.querySelector(".fr"),{xPercent:35,rotation:8,scale:.8,clipPath:"inset(0% 0% 0% 100%)"},{xPercent:0,rotation:0,scale:1,clipPath:"inset(0% 0% 0% 0%)",duration:.8},t);
+  tl.fromTo(st.querySelector(".pic"),{scale:1.35},{scale:1,duration:2},t);
+  tl.fromTo(st.querySelector(".bk"),{scale:1},{scale:1.15,duration:2},t)});
+ tl.to(".spb b",{scaleX:1,duration:12},0);D[0].classList.add("on")}
+// background wind: seeds, petals, leaves and tiny berries drift; scrolling gusts them, the pointer nudges them
+const cv=$("#pc"),cx=cv.getContext("2d"),dpr=Math.min(devicePixelRatio||1,2),bg=$("#bg");
+let W,H,vel=0,ly=scrollY,mx=-999,my=-999,tx=0,ty=0,px=0,py=0;const pts=[];
+function rs(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}rs();addEventListener("resize",rs);
+addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY;tx=(e.clientX/W-.5)*-24;ty=(e.clientY/H-.5)*-24},{passive:true});
+const N=mob?24:60;
+for(let i=0;i<N;i++)pts.push({x:Math.random()*W,y:Math.random()*H,z:Math.random()*.8+.4,t:i%12==0?3:i%3,a:Math.random()*6,r:Math.random()*6,s:Math.random()*.5+.25,vx:0,vy:0});
+const C=["#f2c14e","#ffb3b8","#4C7A3A","#E3202F"];
+function shape(t,z){const q=cx;q.beginPath();
+ if(t==0)q.ellipse(0,0,2.4*z,4*z,0,0,7);
+ else if(t==1){const m=9*z;q.moveTo(0,-m);q.bezierCurveTo(m*.8,-m*.4,m*.6,m*.7,0,m);q.bezierCurveTo(-m*.6,m*.7,-m*.8,-m*.4,0,-m)}
+ else if(t==2){const m=11*z;q.moveTo(-m,0);q.quadraticCurveTo(0,-m*.55,m,0);q.quadraticCurveTo(0,m*.55,-m,0)}
+ else{const m=8*z;q.moveTo(0,m);q.bezierCurveTo(-m*1.1,m*.2,-m*.8,-m*.8,0,-m*.7);q.bezierCurveTo(m*.8,-m*.8,m*1.1,m*.2,0,m)}
+ q.fill();
+ if(t==3){q.fillStyle="#4C7A3A";q.beginPath();q.ellipse(0,-6*z,4*z,1.8*z,0,0,7);q.fill()}}
+function dr(t){cx.clearRect(0,0,W,H);
+ vel+=(Math.max(-40,Math.min(40,scrollY-ly))-vel)*.08;ly=scrollY;
+ px+=(tx-px)*.04;py+=(ty-py)*.04;bg.style.setProperty("--px",px+"px");bg.style.setProperty("--py",py+"px");
+ const gust=Math.sin(t*.0004)*.25;
+ for(const p of pts){p.a+=.012*p.s;p.r+=.01*p.s+Math.abs(vel)*.002;
+  const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<110){const f=(110-d)/110*.6;p.vx+=dx/d*f;p.vy+=dy/d*f}
+  p.vx*=.95;p.vy*=.95;
+  p.y+=p.s*p.z*.55-vel*p.z*.3+p.vy;p.x+=Math.sin(p.a)*.45*p.z+(gust+vel*.04)*p.z*2+p.vx;
+  if(p.y>H+24)p.y=-24;if(p.y<-24)p.y=H+24;if(p.x>W+24)p.x=-24;if(p.x<-24)p.x=W+24;
+  cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.globalAlpha=.25+p.z*.4;cx.fillStyle=C[p.t];shape(p.t,p.z);cx.restore()}
+ requestAnimationFrame(dr)}
+if(!reduce)requestAnimationFrame(dr);
+
+// ===== added scroll + background animations =====
+if(!reduce){
+ gsap.to("#sp",{scaleX:1,ease:"none",scrollTrigger:{start:0,end:"max",scrub:.3}});
+ for(let i=0;i<(mob?6:14);i++){const b=document.createElement("i"),z=12+Math.random()*46;b.className="bub";b.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${12+Math.random()*14}s;animation-delay:-${Math.random()*20}s`;bg.appendChild(b)}
+ // headings rise word by word
+ document.querySelectorAll("main h2:not(.seb)").forEach(h=>{h.innerHTML=h.textContent.trim().split(/\s+/).map(t=>`<span class="w"><span>${t}</span></span>`).join(" ");
+  gsap.from(h.querySelectorAll(".w>span"),{yPercent:110,rotation:6,duration:.9,stagger:.08,ease:"power4.out",scrollTrigger:{trigger:h,start:"top 88%"}})});
+ const rise=(sel,from,trig)=>gsap.from(sel,{...from,opacity:0,duration:.8,stagger:.1,ease:"back.out(1.5)",scrollTrigger:{trigger:trig,start:"top 82%"}});
+ rise(".facts div",{x:-60},".facts");
+ rise(".gal button",{scale:.6,y:60},"#gl");
+ rise(".info>div",{x:-40},".info");
+ rise("#f>*",{y:30},"#f");
+ rise("footer .c>div",{y:50},"footer");
+ gsap.to("#home>div:not(.bw)",{y:-90,opacity:.15,ease:"none",scrollTrigger:{trigger:"#home",start:"center 40%",end:"bottom top",scrub:true}});
+ gsap.to(".badge",{y:-160,ease:"none",scrollTrigger:{trigger:"#home",start:"top top",end:"bottom top",scrub:1}});
+ if(matchMedia("(hover:hover)").matches)document.querySelectorAll(".card").forEach(c=>{
+  c.onpointermove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty("--mx",x*100+"%");c.style.setProperty("--my",y*100+"%");gsap.to(c,{rotationY:(x-.5)*10,rotationX:(.5-y)*10,transformPerspective:800,duration:.4,overwrite:"auto"})};
+  c.onpointerleave=()=>gsap.to(c,{rotationX:0,rotationY:0,duration:.6})});
+ addEventListener("load",()=>ScrollTrigger.refresh());
+}
+</script></body></html>

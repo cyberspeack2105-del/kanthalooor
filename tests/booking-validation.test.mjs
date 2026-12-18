@@ -13,11 +13,15 @@ const request = {
   idempotencyKey: 'de305d54-75b4-431b-adb2-eb6b9e546014',
 }
 
-test('booking requests accept pay-at-farm and reject online payment methods', () => {
+test('booking requests accept pay-at-farm and direct farm UPI, but reject gateway payment methods', () => {
   assert.equal(bookingRequestSchema.safeParse(request).success, true)
   assert.equal(bookingRequestSchema.safeParse({ ...request, website: 'bot-filled-field' }).success, true)
   assert.equal(bookingRequestSchema.safeParse({
     ...request,
-    payment: { method: 'upi', upiTxnId: 'TXN1234' },
+    payment: { method: 'upi' },
+  }).success, true)
+  assert.equal(bookingRequestSchema.safeParse({
+    ...request,
+    payment: { method: 'razorpay' },
   }).success, false)
 })

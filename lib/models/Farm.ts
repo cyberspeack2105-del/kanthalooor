@@ -14,6 +14,7 @@ export interface FarmRecord {
   ownerId: Types.ObjectId
   slug: string
   name: string
+  category?: string
   description: string
   crops: string[]
   experiences: string[]
@@ -21,8 +22,13 @@ export interface FarmRecord {
     lat?: number
     lng?: number
     address: string
+    village?: string
+    district?: string
+    state?: string
+    pinCode?: string
     mapUrl?: string
   }
+  area?: string
   whatsappNumber?: string
   upiId?: string
   openDays: number[]
@@ -32,6 +38,14 @@ export interface FarmRecord {
   images: FarmImage[]
   ratingAvg: number
   status: 'pending' | 'approved' | 'suspended'
+  pendingProfileChanges?: {
+    farmName: string
+    category: string
+    address: string
+    mapUrl: string
+    submittedAt: Date
+  }
+  profileReviewStatus?: 'none' | 'pending_review' | 'rejected'
   isDemoData: boolean
   minimumLeadHours: number
   rules: string[]
@@ -44,6 +58,7 @@ const farmSchema = new Schema<FarmRecord>({
   ownerId: { type: Schema.Types.ObjectId, required: true },
   slug: { type: String, required: true, unique: true, lowercase: true, trim: true },
   name: { type: String, required: true, trim: true, maxlength: 100 },
+  category: { type: String, trim: true, maxlength: 80 },
   description: { type: String, required: true, trim: true, maxlength: 4000 },
   crops: [{ type: String, trim: true, maxlength: 60 }],
   experiences: [{ type: String, trim: true, maxlength: 120 }],
@@ -51,8 +66,13 @@ const farmSchema = new Schema<FarmRecord>({
     lat: { type: Number, min: -90, max: 90 },
     lng: { type: Number, min: -180, max: 180 },
     address: { type: String, required: true, trim: true, maxlength: 500 },
+    village: { type: String, trim: true, maxlength: 100, default: '' },
+    district: { type: String, trim: true, maxlength: 100, default: '' },
+    state: { type: String, trim: true, maxlength: 100, default: '' },
+    pinCode: { type: String, trim: true, maxlength: 6, default: '' },
     mapUrl: { type: String, trim: true, maxlength: 2048 },
   },
+  area: { type: String, trim: true, maxlength: 100, default: '' },
   whatsappNumber: { type: String, trim: true, maxlength: 20 },
   upiId: { type: String, trim: true, maxlength: 120 },
   openDays: [{ type: Number, min: 0, max: 6 }],
@@ -72,6 +92,14 @@ const farmSchema = new Schema<FarmRecord>({
   }],
   ratingAvg: { type: Number, min: 0, max: 5, default: 0 },
   status: { type: String, enum: ['pending', 'approved', 'suspended'], default: 'pending', index: true },
+  pendingProfileChanges: {
+    farmName: { type: String, trim: true, maxlength: 100 },
+    category: { type: String, trim: true, maxlength: 80 },
+    address: { type: String, trim: true, maxlength: 500 },
+    mapUrl: { type: String, trim: true, maxlength: 2048 },
+    submittedAt: { type: Date },
+  },
+  profileReviewStatus: { type: String, enum: ['none', 'pending_review', 'rejected'], default: 'none', index: true },
   isDemoData: { type: Boolean, default: false, index: true },
   minimumLeadHours: { type: Number, min: 0, max: 720, default: 4 },
   rules: [{ type: String, trim: true, maxlength: 500 }],

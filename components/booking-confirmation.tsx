@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import { ArrowLeft, CalendarPlus, CheckCircle2, Copy, Download, FileText, Leaf, LoaderCircle, MapPin, Printer, Share2, TicketCheck } from 'lucide-react'
+import { ArrowLeft, CalendarPlus, CheckCircle2, Copy, Download, FileText, Leaf, LoaderCircle, MapPin, MessageCircle, Printer, Share2, TicketCheck, Wallet } from 'lucide-react'
 import { Brand } from '@/components/site-header'
 
 type Ticket = {
@@ -16,6 +16,11 @@ type Ticket = {
   total: number
   status: string
   paymentMethod: 'upi' | 'cash'
+  paymentStatus: 'pending_verification' | 'pay_at_farm' | 'verified' | 'rejected'
+  upiId: string | null
+  upiIntentUrl: string | null
+  paymentQrDataUrl: string | null
+  whatsappUrl: string | null
   ticketUrl: string
   pdfUrl: string
   qrDataUrl: string
@@ -119,7 +124,21 @@ export function BookingConfirmation({ bookingId }: { bookingId: string }) {
     <header className="border-b border-forest/10 bg-white"><div className="mx-auto flex h-[72px] max-w-[1080px] items-center justify-between px-5 sm:px-8"><Brand /><Link href="/my-booking" className="text-sm font-semibold text-forest hover:text-leaf">Find a booking</Link></div></header>
     <section className="mx-auto max-w-[1080px] px-5 py-10 sm:px-8 sm:py-14">
       {error && !ticket ? <div className="rounded-3xl border border-red-200 bg-white p-8 text-center"><h1 className="font-editorial text-3xl text-forest">Ticket not available</h1><p className="mt-3 text-sm text-red-700">{error}</p><button onClick={() => setRetry((value) => value + 1)} className="mt-5 rounded-full bg-forest px-5 py-3 text-sm font-semibold text-white">Try again</button><div><Link href="/my-booking" className="mt-4 inline-block text-sm font-semibold text-forest">Find my booking</Link></div></div> : !ticket ? <div className="rounded-3xl bg-white p-8 text-center"><LoaderCircle className="mx-auto animate-spin text-leaf" /><p className="mt-3 text-sm text-ink/60">Preparing your ticket…</p></div> : <>
-        <div className="text-center"><span className="mx-auto grid size-16 place-items-center rounded-full bg-mist text-forest"><CheckCircle2 size={30} /></span><p className="mt-5 text-xs font-bold uppercase tracking-[.18em] text-leaf">Booking request received</p><h1 className="mt-2 font-editorial text-4xl text-forest sm:text-5xl">{ticket.status === 'pending_verification' ? 'Payment verification pending' : 'Your farm visit is booked'}</h1><p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-ink/60">{ticket.paymentMethod === 'upi' ? 'The farm will verify your UPI payment. Keep this QR ticket ready for your visit.' : 'Your reservation is confirmed. Please pay at the farm when you arrive.'}</p></div>
+        <div className="text-center"><span className="mx-auto grid size-16 place-items-center rounded-full bg-mist text-forest"><CheckCircle2 size={30} /></span><p className="mt-5 text-xs font-bold uppercase tracking-[.18em] text-leaf">Booking request received</p><h1 className="mt-2 font-editorial text-4xl text-forest sm:text-5xl">{ticket.paymentStatus === 'pending_verification' ? 'Complete your farm payment' : ticket.paymentStatus === 'rejected' ? 'Payment needs attention' : ticket.status === 'pending_verification' ? 'Payment verification pending' : 'Your farm visit is booked'}</h1><p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-ink/60">{ticket.paymentMethod === 'upi' ? ticket.paymentStatus === 'verified' ? 'The farm owner verified your UPI payment. Keep your entry ticket ready for your visit.' : 'Pay directly to the farm using its UPI QR, then send your payment screenshot to the farm owner on WhatsApp.' : 'Your reservation is confirmed. Please pay at the farm when you arrive.'}</p></div>
+        {ticket.paymentMethod === 'upi' && ticket.paymentStatus === 'pending_verification' && ticket.paymentQrDataUrl && <section className="mx-auto mt-8 grid max-w-3xl gap-6 rounded-3xl border border-moss/20 bg-white p-5 shadow-soft sm:grid-cols-[220px_1fr] sm:items-center sm:p-7">
+          <div className="mx-auto text-center"><img src={ticket.paymentQrDataUrl} alt={`UPI payment QR for booking ${ticket.bookingId}, amount ₹${ticket.total}`} width={210} height={210} className="rounded-2xl border border-forest/10 bg-white p-2" /><p className="mt-2 text-[10px] font-semibold uppercase tracking-wide text-ink/45">Farm payment QR · ₹{ticket.total.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</p></div>
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-900"><Wallet size={14} /> Pay directly to the farm</span>
+            <h2 className="mt-3 font-editorial text-2xl text-forest">Scan with GPay, PhonePe or Paytm</h2>
+            <p className="mt-2 text-sm leading-6 text-ink/60">This QR is for the farm owner’s UPI ID and your booking amount. Check the recipient name and amount in your UPI app before authorizing payment.</p>
+            {ticket.upiId && <p className="mt-3 break-all rounded-lg bg-mist px-3 py-2 font-mono text-xs text-forest">UPI ID: {ticket.upiId}</p>}
+            <div className="mt-4 flex flex-wrap gap-2">
+              {ticket.upiIntentUrl && <a href={ticket.upiIntentUrl} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-forest px-4 text-sm font-semibold text-white hover:bg-leaf"><Wallet size={15} />Open UPI app</a>}
+              {ticket.whatsappUrl && <a href={ticket.whatsappUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-forest/15 px-4 text-sm font-semibold text-forest hover:bg-mist"><MessageCircle size={15} />WhatsApp this farm</a>}
+            </div>
+            <p className="mt-3 text-xs leading-5 text-ink/50">After paying, open WhatsApp and attach the payment screenshot yourself. Your visit remains unconfirmed until the farm checks the payment; ROOTQ does not process UPI payments.</p>
+          </div>
+        </section>}
         <div id="print-ticket" className="mx-auto mt-9 grid max-w-3xl overflow-hidden rounded-3xl border border-forest/10 bg-white shadow-soft md:grid-cols-[1fr_260px]">
           <div className="p-6 sm:p-8"><span className="inline-flex items-center gap-2 rounded-full bg-mist px-3 py-1.5 text-xs font-bold text-forest"><TicketCheck size={14} /> {ticket.status === 'pending_verification' ? 'Pending verification' : ticket.status.replaceAll('_', ' ')}</span><h2 className="mt-5 font-editorial text-3xl text-forest">{ticket.farmName}</h2><p className="mt-2 flex items-start gap-2 text-sm leading-6 text-ink/60"><MapPin className="mt-0.5 shrink-0" size={15} />{ticket.address}</p><div className="mt-6 grid grid-cols-2 gap-4 border-y border-forest/10 py-5"><Detail label="Visit date" value={ticket.date} /><Detail label="Time" value={`${ticket.startTime}–${ticket.endTime}`} /><Detail label="Visitors" value={`${ticket.visitors.adults} adult${ticket.visitors.adults === 1 ? '' : 's'} · ${ticket.visitors.children} child${ticket.visitors.children === 1 ? '' : 'ren'}`} /><Detail label="Total" value={`₹${ticket.total.toLocaleString('en-IN')}`} /></div><p className="mt-5 text-xs font-semibold uppercase tracking-wide text-ink/45">Booking ID</p><div className="mt-2 flex items-center gap-2"><code className="text-lg font-bold tracking-wider text-forest">{ticket.bookingId}</code><button onClick={() => void copyBookingId()} className="grid size-9 place-items-center rounded-full border border-forest/15 text-forest" aria-label="Copy booking ID"><Copy size={15} /></button><span className="text-xs text-leaf">{copied ? 'Copied' : ''}</span></div></div>
           <div className="flex flex-col items-center justify-center border-t border-forest/10 bg-mist p-6 text-center md:border-l md:border-t-0"><img src={ticket.qrDataUrl} alt={`QR ticket for booking ${ticket.bookingId}`} width={220} height={220} className="rounded-2xl bg-white p-2" /><p className="mt-3 text-xs leading-5 text-ink/55">Show this QR ticket when you arrive. It contains no personal details.</p></div>
@@ -129,7 +148,7 @@ export function BookingConfirmation({ bookingId }: { bookingId: string }) {
           <button onClick={() => void downloadTicketImage()} disabled={!ticketImage} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-forest px-5 text-sm font-semibold text-white hover:bg-leaf disabled:cursor-wait disabled:opacity-60"><Download size={15} /> {ticketImage ? 'Save ticket to phone' : 'Preparing ticket…'}</button>
           <button onClick={() => window.print()} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-forest/15 bg-white px-5 text-sm font-semibold text-forest hover:bg-mist"><Printer size={15} /> Print / Save PDF</button>
           <button onClick={downloadCalendar} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-forest/15 bg-white px-5 text-sm font-semibold text-forest hover:bg-mist"><CalendarPlus size={15} /> Add to calendar</button>
-          <a href={`https://wa.me/?text=${encodeURIComponent(`My ROOTQ FarmVisit booking ${ticket.bookingId} at ${ticket.farmName} on ${ticket.date}. Ticket: ${ticket.ticketUrl}`)}`} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-forest/15 bg-white px-5 text-sm font-semibold text-forest hover:bg-mist"><Share2 size={15} /> Share on WhatsApp</a>
+          {ticket.whatsappUrl ? <a href={ticket.whatsappUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-forest/15 bg-white px-5 text-sm font-semibold text-forest hover:bg-mist"><MessageCircle size={15} /> Message farm owner</a> : <a href={`https://wa.me/?text=${encodeURIComponent(`My ROOTQ FarmVisit booking ${ticket.bookingId} at ${ticket.farmName} on ${ticket.date}. Ticket: ${ticket.ticketUrl}`)}`} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-forest/15 bg-white px-5 text-sm font-semibold text-forest hover:bg-mist"><Share2 size={15} /> Share booking</a>}
         </div>
         {error && <p className="mx-auto mt-4 max-w-3xl text-center text-sm text-red-700" role="alert">{error}</p>}
         <p className="mt-8 text-center text-xs text-ink/50"><Leaf className="mr-1 inline text-leaf" size={14} />Keep your booking ID and QR ticket for check-in.</p>

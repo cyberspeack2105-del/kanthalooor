@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { LoaderCircle, PackagePlus, Pencil, Plus, Save, Trash2, X } from 'lucide-react'
+import { readApiJson } from '@/lib/client-api'
 
 type Product = {
   id: string
@@ -12,9 +13,10 @@ type Product = {
   unit: string
   stock: number
   status: 'pending_review' | 'approved' | 'rejected'
+  images: { id: string; url: string; altText: string }[]
 }
 
-type ProductForm = Omit<Product, 'id' | 'status'>
+type ProductForm = Omit<Product, 'id' | 'status' | 'images'>
 const emptyProduct: ProductForm = { name: '', description: '', category: '', price: 0, unit: 'item', stock: 0 }
 
 const statusNames: Record<Product['status'], string> = {
@@ -31,12 +33,15 @@ export function FarmProductsManager() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
+  const [imageFile, setImageFile] = useState<File | null>(null)
+  const [imageAlt, setImageAlt] = useState('')
+  const [imageBusyId, setImageBusyId] = useState('')
 
   const loadProducts = useCallback(async (signal?: AbortSignal) => {
     const response = await fetch('/api/owners/products', { signal, cache: 'no-store' })
-    const result = await response.json() as { products?: Product[]; error?: string }
+    const result = await readApiJson<{ products?: Product[]; error?: string }>(response)
     if (!response.ok) throw new Error(result.error || 'Products could not be loaded.')
-    setProducts(result.products ?? [])
+    setProducts((result.products ?? []).map((product) => ({ ...product, images: product.images ?? [] })))
   }, [])
 
   useEffect(() => {
@@ -69,7 +74,7 @@ export function FarmProductsManager() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
       })
-      const result = await response.json() as { error?: string }
+      const result = await readApiJson<{ error?: string }>(response)
       if (!response.ok) throw new Error(result.error || 'Product could not be saved.')
       await loadProducts()
       reset()
@@ -95,7 +100,7 @@ export function FarmProductsManager() {
     setMessage('')
     try {
       const response = await fetch(`/api/owners/products/${product.id}`, { method: 'DELETE' })
-      const result = await response.json() as { error?: string }
+      const result = await readApiJson<{ error?: string }>(response)
       if (!response.ok) throw new Error(result.error || 'Product could not be deleted.')
       setProducts((current) => current.filter((item) => item.id !== product.id))
       if (editingId === product.id) reset()
@@ -107,13 +112,70 @@ export function FarmProductsManager() {
     }
   }
 
+  const uploadImage = async (product: Product) => {
+    if (!imageFile) {
+      setError('Choose a product photo to upload.')
+      return
+    }
+    if (imageFile.size > 5 * 1024 * 1024) {
+      setError('Product photos must be 5 MB or smaller.')
+      return
+    }
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(imageFile.type)) {
+      setError('Choose a JPEG, PNG or WebP product photo.')
+      return
+    }
+    if (imageAlt.trim().length < 3 || imageAlt.trim().length > 240) {
+      setError('Describe the photo in 3 to 240 characters.')
+      return
+    }
+    setImageBusyId(product.id)
+    setError('')
+    setMessage('')
+    try {
+      const response = await fetch(`/api/owners/products/${product.id}/images`, {
+        method: 'POST',
+        headers: { 'Content-Type': imageFile.type, 'X-Image-Alt': imageAlt.trim() },
+        body: imageFile,
+      })
+      const result = await readApiJson<{ error?: string }>(response)
+      if (!response.ok) throw new Error(result.error || 'Product photo could not be uploaded.')
+      await loadProducts()
+      setImageFile(null)
+      setImageAlt('')
+      setMessage('Product photo saved and sent for ROOTQ review.')
+    } catch (uploadError) {
+      setError(uploadError instanceof Error ? uploadError.message : 'Product photo could not be uploaded.')
+    } finally {
+      setImageBusyId('')
+    }
+  }
+
+  const removeImage = async (product: Product, image: Product['images'][number]) => {
+    if (!window.confirm(`Remove "${image.altText}" from ${product.name}?`)) return
+    setImageBusyId(product.id)
+    setError('')
+    setMessage('')
+    try {
+      const response = await fetch(`/api/owners/products/${product.id}/images/${image.id}`, { method: 'DELETE' })
+      const result = await readApiJson<{ error?: string }>(response)
+      if (!response.ok) throw new Error(result.error || 'Product photo could not be removed.')
+      await loadProducts()
+      setMessage('Product photo removed. The product will be reviewed again.')
+    } catch (removeError) {
+      setError(removeError instanceof Error ? removeError.message : 'Product photo could not be removed.')
+    } finally {
+      setImageBusyId('')
+    }
+  }
+
   const change = (key: keyof ProductForm, value: string | number) => setForm((current) => ({ ...current, [key]: value }))
 
   return (
-    <section className="rounded-[26px] border border-forest/10 bg-white p-6 shadow-[0_12px_42px_rgba(27,55,37,.04)] sm:p-8">
+    <section id="products" className="scroll-mt-24 rounded-[26px] border border-forest/10 bg-white p-6 shadow-[0_12px_42px_rgba(27,55,37,.04)] sm:p-8">
       <div className="flex items-start gap-3">
         <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-mist text-forest"><PackagePlus size={21} /></span>
-        <div><p className="text-[10px] font-bold uppercase tracking-[.18em] text-moss">Farm product catalogue</p><h2 className="mt-1 font-editorial text-3xl text-forest">Manage products</h2><p className="mt-2 text-sm leading-6 text-ink/60">Add produce and stock for ROOTQ review. Editing an approved product sends it for review again. Customer checkout is not enabled yet.</p></div>
+        <div><p className="text-[10px] font-bold uppercase tracking-[.18em] text-moss">Farm product catalogue</p><h2 className="mt-1 font-editorial text-3xl text-forest">Manage products</h2><p className="mt-2 text-sm leading-6 text-ink/60">Add produce, prices, stock and product photos for ROOTQ review. Approved products appear in the Farm Shop; edits and photo changes are reviewed again before republication.</p></div>
       </div>
 
       <form onSubmit={save} className="mt-6 grid gap-4 rounded-2xl bg-cream p-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -136,6 +198,15 @@ export function FarmProductsManager() {
           {products.map((product) => <article key={product.id} className="rounded-2xl border border-forest/10 p-4">
             <div className="flex items-start justify-between gap-3"><div className="min-w-0"><span className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${product.status === 'approved' ? 'bg-green-50 text-green-800' : product.status === 'rejected' ? 'bg-red-50 text-red-700' : 'bg-amber-50 text-amber-800'}`}>{statusNames[product.status]}</span><h3 className="mt-3 truncate font-semibold text-forest">{product.name}</h3><p className="mt-1 text-xs text-ink/55">{product.category} · ₹{product.price.toLocaleString('en-IN')} / {product.unit}</p><p className="mt-1 text-xs text-ink/55">{product.stock} in stock</p></div><div className="flex shrink-0 gap-1"><button type="button" onClick={() => edit(product)} aria-label={`Edit ${product.name}`} className="grid size-9 place-items-center rounded-full border border-forest/15 text-forest hover:bg-mist"><Pencil size={14} /></button><button type="button" onClick={() => void remove(product)} disabled={busy} aria-label={`Delete ${product.name}`} className="grid size-9 place-items-center rounded-full border border-red-200 text-red-700 hover:bg-red-50 disabled:opacity-50"><Trash2 size={14} /></button></div></div>
             <p className="mt-3 line-clamp-2 text-xs leading-5 text-ink/60">{product.description}</p>
+            <div className="mt-4 border-t border-forest/10 pt-4">
+              <p className="text-[10px] font-bold uppercase tracking-wide text-ink/50">Product photos · {product.images.length}/8</p>
+              {product.images.length > 0 && <div className="mt-3 flex flex-wrap gap-2">{product.images.map((image) => <figure key={image.id} className="group relative size-16 overflow-hidden rounded-lg border border-forest/10"><img src={image.url} alt={image.altText} className="size-full object-cover" /><button type="button" onClick={() => void removeImage(product, image)} disabled={Boolean(imageBusyId)} aria-label={`Remove ${image.altText}`} className="absolute right-1 top-1 grid size-6 place-items-center rounded-full bg-white/95 text-red-700 shadow disabled:opacity-50"><Trash2 size={12} /></button></figure>)}</div>}
+              {product.images.length < 8 && <div className="mt-3 grid gap-2 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+                <label className="block"><span className="mb-1 block text-[10px] font-semibold text-ink/60">Photo · max 5 MB</span><input type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => setImageFile(event.target.files?.[0] ?? null)} className="w-full text-xs" /></label>
+                <label className="block"><span className="mb-1 block text-[10px] font-semibold text-ink/60">Photo description</span><input value={imageAlt} maxLength={240} onChange={(event) => setImageAlt(event.target.value)} placeholder="Fresh berries in a basket" className="min-h-9 w-full rounded-lg border border-forest/15 px-2 text-xs" /></label>
+                <button type="button" onClick={() => void uploadImage(product)} disabled={Boolean(imageBusyId) || !imageFile} className="min-h-9 rounded-full border border-forest/15 px-3 text-xs font-semibold text-forest hover:bg-mist disabled:opacity-50">{imageBusyId === product.id ? 'Saving…' : 'Upload photo'}</button>
+              </div>}
+            </div>
           </article>)}
         </div>
       ) : <div className="mt-6 rounded-2xl bg-mist/60 px-5 py-8 text-center"><p className="font-semibold text-forest">No products yet</p><p className="mt-2 text-sm text-ink/55">Add your first farm product above.</p></div>}

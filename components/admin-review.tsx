@@ -165,7 +165,7 @@ export function AdminReview() {
             {error && <p className="mt-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">{error}</p>}
             <div className="mt-8 flex flex-wrap gap-2 border-b border-forest/10 pb-3">
               <button onClick={() => setAdminView('applications')} className={`inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-xs font-semibold ${adminView === 'applications' ? 'bg-forest text-white' : 'border border-forest/10 bg-white text-forest'}`}><ClipboardList size={14} /> Farms & approvals</button>
-              <button onClick={() => setAdminView('operations')} className={`inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-xs font-semibold ${adminView === 'operations' ? 'bg-forest text-white' : 'border border-forest/10 bg-white text-forest'}`}><BarChart3 size={14} /> Analytics & products</button>
+              <button onClick={() => setAdminView('operations')} className={`inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-xs font-semibold ${adminView === 'operations' ? 'bg-forest text-white' : 'border border-forest/10 bg-white text-forest'}`}><BarChart3 size={14} /> Operations & orders</button>
             </div>
             {adminView === 'applications' ? <>
             <div className="mt-5 flex flex-wrap gap-2">

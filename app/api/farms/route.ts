@@ -8,6 +8,7 @@ import { publicFarmCard, realFarmFilter, syncApprovedLegacyFarms } from '@/lib/f
 import { jsonResponse } from '@/lib/server-utils'
 import { farmSearchSchema } from '@/lib/validation/farm'
 import { isPastBookingDate } from '@/lib/booking-logic'
+import { getEntitledOwnerIds } from '@/lib/server-entitlements'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -25,12 +26,21 @@ export async function GET(request: NextRequest) {
   if (date && isPastBookingDate(date)) return jsonResponse({ error: 'Availability cannot be searched for a past date.' }, 400)
 
   try {
-    await connectToDatabase()
+    const mongoose = await connectToDatabase()
     await syncApprovedLegacyFarms()
+    const eligibleOwnerIds = await getEntitledOwnerIds(mongoose.connection.db!, 'bookingManagement')
+    if (!eligibleOwnerIds.length) {
+      return jsonResponse({
+        farms: [],
+        filters: { experiences: [], crops: [] },
+        pagination: { page, pageSize, total: 0, totalPages: 0 },
+      })
+    }
     const filter: Record<string, unknown> = {
       ...realFarmFilter,
       status: 'approved',
       'location.address': /kanthalloor/i,
+      ownerId: { $in: eligibleOwnerIds },
     }
     const [experienceValues, cropValues] = await Promise.all([
       Farm.distinct('experiences', filter),

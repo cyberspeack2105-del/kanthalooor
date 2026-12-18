@@ -28,7 +28,7 @@ export const bookingRequestSchema = z.object({
     email: z.union([z.string().trim().email().max(254), z.literal('')]).optional(),
     notes: z.string().trim().max(1000).optional(),
   }),
-  payment: z.object({ method: z.literal('cash') }),
+  payment: z.object({ method: z.enum(['upi', 'cash']) }),
   idempotencyKey: z.string().uuid(),
   website: z.string().max(500).optional(),
 })

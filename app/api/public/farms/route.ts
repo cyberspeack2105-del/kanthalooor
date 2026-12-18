@@ -3,6 +3,7 @@ import type { Types } from 'mongoose'
 import FarmOwner from '@/lib/models/FarmOwner'
 import { connectToDatabase } from '@/lib/mongodb'
 import type { FarmOwnerRecord } from '@/lib/models/FarmOwner'
+import { getEntitledOwnerIds } from '@/lib/server-entitlements'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -26,10 +27,13 @@ export async function GET(request: Request) {
   }
 
   try {
-    await connectToDatabase()
+    const mongoose = await connectToDatabase()
+    const eligibleOwnerIds = await getEntitledOwnerIds(mongoose.connection.db!, 'bookingManagement')
+    if (!eligibleOwnerIds.length) return NextResponse.json({ farms: [] }, { headers: { 'Cache-Control': 'no-store' } })
     const filter: Record<string, unknown> = {
       status: 'active',
       'farm.address': /kanthalloor/i,
+      _id: { $in: eligibleOwnerIds },
     }
 
     if (category) filter['farm.category'] = category

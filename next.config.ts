@@ -10,6 +10,10 @@ const nextConfig: NextConfig = {
         destination: `http://127.0.0.1:${apiPort}/api/owners/:path*`,
       },
       {
+        source: '/api/managers/:path*',
+        destination: `http://127.0.0.1:${apiPort}/api/managers/:path*`,
+      },
+      {
         source: '/api/admin/:path*',
         destination: `http://127.0.0.1:${apiPort}/api/admin/:path*`,
       },

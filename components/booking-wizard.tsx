@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { ArrowLeft, ArrowRight, Check, Clock3, Leaf, LoaderCircle, MapPin, ShieldCheck, Users } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, Clock3, Leaf, LoaderCircle, MapPin, ShieldCheck, Users, Wallet } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { Brand } from '@/components/site-header'
@@ -44,7 +44,7 @@ export function BookingWizard({ farm, initialDate, initialSlotId }: { farm: Publ
       visitors: { adults: 1, children: 0 },
       addOns: [],
       customer: { name: '', phone: '', email: '', notes: '' },
-      payment: { method: 'cash' },
+      payment: { method: farm.upiId ? 'upi' : 'cash' },
       idempotencyKey: placeholderIdempotencyKey,
       website: '',
     },
@@ -53,6 +53,7 @@ export function BookingWizard({ farm, initialDate, initialSlotId }: { farm: Publ
   const date = useWatch({ control, name: 'date' })
   const visitors = useWatch({ control, name: 'visitors' })
   const chosenAddOns = useWatch({ control, name: 'addOns' })
+  const paymentMethod = useWatch({ control, name: 'payment.method' })
   const totalVisitors = (visitors?.adults ?? 0) + (visitors?.children ?? 0)
   const addOns = useMemo(() => {
     const seen = new Set<string>()
@@ -124,7 +125,7 @@ export function BookingWizard({ farm, initialDate, initialSlotId }: { farm: Publ
         ...values,
         idempotencyKey: idempotencyKeyRef.current,
         addOns: values.addOns.filter((item) => item.quantity > 0),
-        payment: { method: 'cash' as const },
+        payment: values.payment,
         website: websiteInputRef.current?.value ?? '',
       }
       const response = await fetch('/api/bookings', {
@@ -207,13 +208,19 @@ export function BookingWizard({ farm, initialDate, initialSlotId }: { farm: Publ
             </section>}
 
             {step === 3 && <section>
-              <h2 className="font-editorial text-3xl text-forest">Pay at the farm</h2>
-              <p className="mt-2 text-sm leading-6 text-ink/60">Reserve your visit now and settle the payment directly with the farm when you arrive. Online UPI and Razorpay payments are not enabled yet.</p>
-              <div className="mt-6 rounded-2xl border border-forest bg-mist p-5">
-                <p className="text-sm font-semibold text-forest">Payment on arrival</p>
-                <p className="mt-2 text-xs leading-5 text-ink/60">Your booking is confirmed immediately. Please contact the farm if you need to agree on another payment arrangement before your visit.</p>
+              <h2 className="font-editorial text-3xl text-forest">Choose how to pay</h2>
+              <p className="mt-2 text-sm leading-6 text-ink/60">Pay directly to the farm owner. ROOTQ does not collect or verify UPI payments.</p>
+              <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                {farm.upiId && price && typeof price !== 'string' && price.total > 0 && <label className={`cursor-pointer rounded-2xl border p-5 transition ${paymentMethod === 'upi' ? 'border-forest bg-mist ring-2 ring-forest/10' : 'border-forest/15 hover:border-leaf'}`}>
+                  <span className="flex items-start gap-3"><input type="radio" value="upi" {...register('payment.method')} className="mt-1 size-4 accent-forest" /><span><strong className="flex items-center gap-2 text-sm text-forest"><Wallet size={16} />Pay by UPI now</strong><small className="mt-2 block text-xs leading-5 text-ink/60">Scan a farm-specific GPay/PhonePe/Paytm-compatible QR after booking. Share your payment screenshot with the owner on WhatsApp.</small></span></span>
+                </label>}
+                <label className={`cursor-pointer rounded-2xl border p-5 transition ${paymentMethod === 'cash' ? 'border-forest bg-mist ring-2 ring-forest/10' : 'border-forest/15 hover:border-leaf'}`}>
+                  <span className="flex items-start gap-3"><input type="radio" value="cash" {...register('payment.method')} className="mt-1 size-4 accent-forest" /><span><strong className="block text-sm text-forest">Pay at the farm</strong><small className="mt-2 block text-xs leading-5 text-ink/60">Confirm your visit now and pay the farm when you arrive.</small></span></span>
+                </label>
               </div>
-              <p className="mt-4 text-xs leading-5 text-ink/55">After you confirm, your booking QR ticket will appear on the next page. You can save the ticket image on your phone.</p>
+              {!farm.upiId && <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-5 text-amber-900">This farm has not set up a UPI ID yet. You can pay at the farm and contact the owner through WhatsApp.</p>}
+              {paymentMethod === 'upi' && <p className="mt-4 rounded-xl border border-forest/10 bg-mist/60 px-4 py-3 text-xs leading-5 text-forest">After you confirm, scan the UPI payment QR or open it in a UPI app. Then message the owner and attach your payment screenshot. Your booking stays pending until the owner verifies payment.</p>}
+              <p className="mt-4 text-xs leading-5 text-ink/55">A separate booking QR ticket is created for farm entry. It can only be checked in after payment verification.</p>
               <PriceSummary price={price} />
               <p className="mt-4 flex items-start gap-2 text-xs leading-5 text-ink/50"><ShieldCheck className="mt-0.5 shrink-0 text-leaf" size={15} />Your contact details are shared only with this farm to manage the reservation.</p>
             </section>}

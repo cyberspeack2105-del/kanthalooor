@@ -1,9 +1,12 @@
 import { ObjectId } from 'mongodb'
 import { Readable } from 'node:stream'
 import Farm from '@/lib/models/Farm'
-import { getImageBucket } from '@/lib/gridfs'
+import FarmProduct from '@/lib/models/FarmProduct'
+import { getImageBucket, getProductImageBucket } from '@/lib/gridfs'
 import { connectToDatabase } from '@/lib/mongodb'
 import { realFarmFilter } from '@/lib/farm-data'
+import { getSubscriptionAccess } from '@/lib/server-entitlements'
+import { hasSubscriptionFeature } from '@/lib/subscription-entitlements.mjs'
 import { z } from 'zod'
 
 export const runtime = 'nodejs'
@@ -17,26 +20,46 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   try {
     const mongoose = await connectToDatabase()
     const fileId = new ObjectId(id)
-    const bucket = await getImageBucket()
-    const file = await bucket.find({ _id: fileId }).next()
-    if (!file || !mongoose.connection.db) return new Response('Not found', { status: 404 })
-    const metadata = file.metadata as { farmId?: string; variant?: string } | undefined
-    if (!metadata?.farmId || !['original', 'thumbnail'].includes(metadata.variant ?? '')) {
+    if (!mongoose.connection.db) return new Response('Not found', { status: 404 })
+    const farmBucket = await getImageBucket()
+    let bucket = farmBucket
+    let file = await farmBucket.find({ _id: fileId }).next()
+    if (!file) {
+      bucket = await getProductImageBucket()
+      file = await bucket.find({ _id: fileId }).next()
+    }
+    if (!file) return new Response('Not found', { status: 404 })
+    const metadata = file.metadata as { farmId?: string; productId?: string; variant?: string } | undefined
+    if (!metadata || !['original', 'thumbnail'].includes(metadata.variant ?? '')) return new Response('Not found', { status: 404 })
+
+    if (metadata.farmId) {
+      const visibleFarm = await Farm.findOne({
+        ...realFarmFilter,
+        _id: metadata.farmId,
+        status: 'approved',
+        $or: [{ 'images.fileId': fileId }, { 'images.thumbnailId': fileId }],
+      }).select('ownerId').lean()
+      if (!visibleFarm) return new Response('Not found', { status: 404 })
+      const access = await getSubscriptionAccess(mongoose.connection.db, visibleFarm.ownerId)
+      if (!hasSubscriptionFeature(access, 'bookingManagement')) return new Response('Not found', { status: 404 })
+    } else if (metadata.productId) {
+      const visibleProduct = await FarmProduct.exists({
+        _id: metadata.productId,
+        status: 'approved',
+        $or: [{ 'images.fileId': fileId }, { 'images.thumbnailId': fileId }],
+      })
+      if (!visibleProduct) return new Response('Not found', { status: 404 })
+      const visibleFarm = await Farm.findOne({
+        ...realFarmFilter,
+        _id: metadata.farmId,
+        status: 'approved',
+      }).select('ownerId').lean()
+      if (!visibleFarm) return new Response('Not found', { status: 404 })
+      const access = await getSubscriptionAccess(mongoose.connection.db, visibleFarm.ownerId)
+      if (!hasSubscriptionFeature(access, 'farmShop')) return new Response('Not found', { status: 404 })
+    } else {
       return new Response('Not found', { status: 404 })
     }
-
-    const visibleFarm = await Farm.exists({
-      ...realFarmFilter,
-      _id: metadata.farmId,
-      status: 'approved',
-      'images.fileId': fileId,
-    }).then(async (farm) => farm || Farm.exists({
-      ...realFarmFilter,
-      _id: metadata.farmId,
-      status: 'approved',
-      'images.thumbnailId': fileId,
-    }))
-    if (!visibleFarm) return new Response('Not found', { status: 404 })
 
     const etag = `"${id}-${file.uploadDate.getTime()}"`
     const headers = new Headers({

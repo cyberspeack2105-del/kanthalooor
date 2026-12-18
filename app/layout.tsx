@@ -1,20 +1,23 @@
 import type { Metadata } from 'next'
-import { Plus_Jakarta_Sans, Source_Serif_4 } from 'next/font/google'
+import { Inter, Manrope, Playfair_Display, Plus_Jakarta_Sans } from 'next/font/google'
+import { StoreCartProvider } from '@/components/store-cart-provider'
 import './globals.css'
 
-const sourceSerif = Source_Serif_4({ subsets: ['latin'], variable: '--font-display', display: 'swap' })
+const playfairDisplay = Playfair_Display({ subsets: ['latin'], variable: '--font-display', display: 'swap' })
 const jakartaSans = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-body', display: 'swap' })
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
+const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope', display: 'swap' })
 
 export const metadata: Metadata = {
   title: {
-    default: 'ROOTQ FarmVisit | Kanthalloor Farm Experiences',
-    template: '%s | ROOTQ FarmVisit',
+    default: 'Kanthalloor Berries | Farm Visits & Seasonal Produce',
+    template: '%s | Kanthalloor Berries',
   },
-  description: 'Explore ROOTQ-approved farm visits and owner-shared crops and experiences in Kanthalloor, Kerala.',
+  description: 'Explore Kanthalloor Berries, seasonal farm produce, and guided farm visits in Idukki, Kerala.',
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
   openGraph: {
-    title: 'ROOTQ FarmVisit | Discover Kanthalloor Farms',
-    description: 'Discover approved farms and plan a guest visit in Kanthalloor, Kerala.',
+    title: 'Kanthalloor Berries | Farm Visits & Seasonal Produce',
+    description: 'Explore Kanthalloor Berries, seasonal farm produce, and guided farm visits in Idukki, Kerala.',
     type: 'website',
   },
 }
@@ -22,7 +25,21 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
-        <body className={`${sourceSerif.variable} ${jakartaSans.variable}`}>{children}</body>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500&display=swap"
+          rel="stylesheet"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className={`${playfairDisplay.variable} ${jakartaSans.variable} ${inter.variable} ${manrope.variable}`}>
+        <StoreCartProvider>{children}</StoreCartProvider>
+      </body>
     </html>
   )
 }

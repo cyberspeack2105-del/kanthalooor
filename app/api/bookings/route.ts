@@ -10,6 +10,8 @@ import { connectToDatabase } from '@/lib/mongodb'
 import { bookingRequestSchema, normalizeIndianPhone } from '@/lib/validation/booking'
 import { enforceRateLimit, getQrSigningSecret, jsonResponse, readJson, RequestError } from '@/lib/server-utils'
 import { realFarmFilter } from '@/lib/farm-data'
+import { getSubscriptionAccess } from '@/lib/server-entitlements'
+import { hasSubscriptionFeature } from '@/lib/subscription-entitlements.mjs'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -32,8 +34,9 @@ export async function POST(request: Request) {
     if (input.website) return jsonResponse({ error: 'Booking could not be completed.' }, 400)
     if (isPastBookingDate(input.date)) return jsonResponse({ error: 'Past visit dates cannot be booked.' }, 400)
 
-    await connectToDatabase()
+    const mongoose = await connectToDatabase()
     const phone = normalizeIndianPhone(input.customer.phone)
+    const paymentMethod = input.payment.method
     const signingSecret = getQrSigningSecret()
     requestHash = createHmac('sha256', signingSecret).update(JSON.stringify({
       farm: input.farmSlug,
@@ -42,7 +45,7 @@ export async function POST(request: Request) {
       visitors: input.visitors,
       addOns: input.addOns,
       phone,
-      paymentMethod: 'cash',
+      paymentMethod,
       customerName: input.customer.name,
       email: input.customer.email,
       notes: input.customer.notes,
@@ -65,9 +68,16 @@ export async function POST(request: Request) {
       slug: input.farmSlug,
       status: 'approved',
       'location.address': /kanthalloor/i,
-    }).select('_id tenantId name minimumLeadHours openDays')
+    }).select('_id tenantId name minimumLeadHours openDays upiId')
       .lean()
     if (!farm) return jsonResponse({ error: 'This farm is not currently accepting bookings.' }, 404)
+    const access = await getSubscriptionAccess(mongoose.connection.db!, new Types.ObjectId(String(farm.tenantId)))
+    if (!hasSubscriptionFeature(access, 'bookingManagement')) {
+      return jsonResponse({ error: 'This farm is not currently accepting bookings.' }, 404)
+    }
+    if (paymentMethod === 'upi' && !/^[a-z\d._-]{2,100}@[a-z\d.-]{2,40}$/i.test(farm.upiId ?? '')) {
+      return jsonResponse({ error: 'This farm has not configured a valid UPI ID. Choose pay at the farm or contact the owner.' }, 409)
+    }
 
     const slot = await Slot.findOne({
       _id: input.slotId,
@@ -85,6 +95,9 @@ export async function POST(request: Request) {
     }
     const pricingRules = await PricingRule.find({ farmId: farm._id, active: true }).lean()
     const price = calculateBookingPrice(input.date, input.visitors, input.addOns, pricingRules)
+    if (paymentMethod === 'upi' && price.total <= 0) {
+      return jsonResponse({ error: 'UPI payment is not available for a zero-value booking. Choose pay at the farm.' }, 409)
+    }
     const visitorCount = input.visitors.adults + input.visitors.children
     if (input.addOns.some((addOn) => addOn.quantity > visitorCount)
       || new Set(input.addOns.map((addOn) => addOn.code)).size !== input.addOns.length) {
@@ -124,10 +137,10 @@ export async function POST(request: Request) {
         email: input.customer.email || undefined,
       },
       payment: {
-        method: 'cash',
-        status: 'pay_at_farm',
+        method: paymentMethod,
+        status: paymentMethod === 'upi' ? 'pending_verification' : 'pay_at_farm',
       },
-      status: 'confirmed',
+      status: paymentMethod === 'upi' ? 'pending_verification' : 'confirmed',
       qrToken,
       idempotencyKey: input.idempotencyKey,
       requestHash,

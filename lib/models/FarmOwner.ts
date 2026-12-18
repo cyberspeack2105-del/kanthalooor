@@ -10,6 +10,11 @@ export interface FarmOwnerRecord {
     mapUrl: string
     startingPrice?: number
     coordinates?: { latitude?: number; longitude?: number }
+    village?: string
+    district?: string
+    state?: string
+    pinCode?: string
+    area?: string
     contactPhone?: string
     photoUrls: string[]
     availableCrops: string[]
@@ -23,6 +28,11 @@ const farmSchema = new Schema<FarmOwnerRecord['farm']>({
   description: { type: String, required: true, trim: true, maxlength: 2000 },
   address: { type: String, required: true, trim: true, maxlength: 500 },
   mapUrl: { type: String, required: true, trim: true, maxlength: 2048 },
+  village: { type: String, trim: true, maxlength: 100, default: '' },
+  district: { type: String, trim: true, maxlength: 100, default: '' },
+  state: { type: String, trim: true, maxlength: 100, default: '' },
+  pinCode: { type: String, trim: true, maxlength: 6, default: '' },
+  area: { type: String, trim: true, maxlength: 100, default: '' },
   startingPrice: { type: Number, min: 0, max: 1_000_000 },
   photoUrls: [{ type: String, trim: true, maxlength: 2048 }],
   availableCrops: [{ type: String, trim: true, maxlength: 60 }],

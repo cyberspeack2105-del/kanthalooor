@@ -6,6 +6,8 @@ import { connectToDatabase } from '@/lib/mongodb'
 import { indiaDateString } from '@/lib/booking-logic'
 import { realFarmFilter } from '@/lib/farm-data'
 import { availabilityMonthSchema, farmSlugSchema } from '@/lib/validation/farm'
+import { getSubscriptionAccess } from '@/lib/server-entitlements'
+import { hasSubscriptionFeature } from '@/lib/subscription-entitlements.mjs'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -66,15 +68,19 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
   if (!availabilityMonthSchema.safeParse(month).success) return NextResponse.json({ error: 'Month must use YYYY-MM format.' }, { status: 400 })
 
   try {
-    await connectToDatabase()
+    const mongoose = await connectToDatabase()
     const farm = await Farm.findOne({
       ...realFarmFilter,
       slug,
       status: 'approved',
       'location.address': /kanthalloor/i,
-    }).select('_id openDays visitingHours slotDurationMinutes slotCapacity minimumLeadHours')
+    }).select('_id ownerId openDays visitingHours slotDurationMinutes slotCapacity minimumLeadHours')
       .lean()
     if (!farm) return NextResponse.json({ error: 'Farm was not found.' }, { status: 404 })
+    const access = await getSubscriptionAccess(mongoose.connection.db!, farm.ownerId)
+    if (!hasSubscriptionFeature(access, 'bookingManagement')) {
+      return NextResponse.json({ error: 'Farm was not found.' }, { status: 404 })
+    }
 
     await ensureConfiguredSlots(farm, month)
     const firstDate = `${month}-01`

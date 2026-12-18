@@ -5,6 +5,7 @@ import Slot from '@/lib/models/Slot'
 import { connectToDatabase } from '@/lib/mongodb'
 import { jsonResponse } from '@/lib/server-utils'
 import { realFarmFilter } from '@/lib/farm-data'
+import { createFarmBookingWhatsAppUrl, createFarmUpiPayment } from '@/lib/upi-payment.mjs'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -16,11 +17,11 @@ export async function GET(request: Request, { params }: { params: Promise<{ book
   try {
     await connectToDatabase()
     const booking = await Booking.findOne({ bookingId })
-      .select('bookingId farmId slotId date visitors priceBreakdown status payment.method +qrToken')
+      .select('bookingId farmId slotId date visitors priceBreakdown status payment.method payment.status +qrToken')
       .lean()
     if (!booking) return jsonResponse({ error: 'Ticket was not found.' }, 404)
     const [farm, slot] = await Promise.all([
-      Farm.findOne({ ...realFarmFilter, _id: booking.farmId }).select('name location.address').lean(),
+      Farm.findOne({ ...realFarmFilter, _id: booking.farmId }).select('name location.address whatsappNumber upiId').lean(),
       Slot.findById(booking.slotId).select('startTime endTime').lean(),
     ])
     if (!farm || !slot) return jsonResponse({ error: 'Ticket details are temporarily unavailable.' }, 503)
@@ -35,6 +36,33 @@ export async function GET(request: Request, { params }: { params: Promise<{ book
       width: 320,
       color: { dark: '#173e2b', light: '#ffffff' },
     })
+    const upiIntentUrl = booking.payment.method === 'upi' && booking.payment.status === 'pending_verification'
+      ? createFarmUpiPayment({
+        upiId: farm.upiId,
+        farmName: farm.name,
+        bookingId: booking.bookingId,
+        amount: booking.priceBreakdown.total,
+      })
+      : null
+    const paymentQrDataUrl = upiIntentUrl
+      ? await QRCode.toDataURL(upiIntentUrl, {
+        errorCorrectionLevel: 'M',
+        margin: 2,
+        width: 320,
+        color: { dark: '#173e2b', light: '#ffffff' },
+      })
+      : null
+    const whatsappUrl = createFarmBookingWhatsAppUrl({
+      phone: farm.whatsappNumber ?? '',
+      bookingId: booking.bookingId,
+      farmName: farm.name,
+      date: booking.date,
+      startTime: slot.startTime,
+      endTime: slot.endTime,
+      adults: booking.visitors.adults,
+      children: booking.visitors.children,
+      amount: booking.priceBreakdown.total,
+    })
     return jsonResponse({
       ticket: {
         bookingId: booking.bookingId,
@@ -47,6 +75,11 @@ export async function GET(request: Request, { params }: { params: Promise<{ book
         total: booking.priceBreakdown.total,
         status: booking.status,
         paymentMethod: booking.payment.method,
+        paymentStatus: booking.payment.status,
+        upiId: upiIntentUrl ? farm.upiId : null,
+        upiIntentUrl,
+        paymentQrDataUrl,
+        whatsappUrl,
         ticketUrl,
         pdfUrl,
         qrDataUrl,
